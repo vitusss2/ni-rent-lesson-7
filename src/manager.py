@@ -30,6 +30,8 @@ class Manager:
     def validate_transfer_amounts(
         self, *, min_amount_pln: float, max_amount_pln: float
     ) -> list[Transfer]:
+        if min_amount_pln > max_amount_pln:
+            raise ValueError("Minimum transfer amount cannot exceed maximum transfer amount")
         return [
             transfer
             for transfer in self.transfers
