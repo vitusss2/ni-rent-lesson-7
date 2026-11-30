@@ -26,6 +26,17 @@ class Manager:
     
     def get_apartment(self, apartment_key: str) -> Apartment | None:
         return self.apartments.get(apartment_key)
+    
+    def validate_transfer_amounts(
+        self, *, min_amount_pln: float, max_amount_pln: float
+    ) -> list[Transfer]:
+        if min_amount_pln > max_amount_pln:
+            raise ValueError("Minimum transfer amount cannot exceed maximum transfer amount")
+        return [
+            transfer
+            for transfer in self.transfers
+            if not min_amount_pln <= transfer.amount_pln <= max_amount_pln
+        ]
 
     def get_apartment_costs(self, apartment_key: str, year: int = None, month: int = None) -> float | None:
         if month is not None and (month < 1 or month > 12):
