@@ -1,6 +1,6 @@
 from src.manager import Manager
 from src.models import Parameters, Transfer
-
+import pytest
 
 def make_transfer(amount_pln: float) -> Transfer:
     return Transfer(
@@ -44,3 +44,13 @@ def test_transfer_amounts_return_no_errors_for_empty_data():
         min_amount_pln=-500,
         max_amount_pln=10_000,
     ) == []
+
+def test_transfer_amounts_reject_reversed_bounds():
+    manager = Manager(Parameters())
+    manager.transfers = []
+
+    with pytest.raises(ValueError, match="Minimum transfer amount"):
+        manager.validate_transfer_amounts(
+            min_amount_pln=100,
+            max_amount_pln=0,
+        )
